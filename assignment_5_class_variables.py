@@ -1,193 +1,96 @@
-# =========================================================
-# Assignment-5: Class Variables in Python
-# =========================================================
+# Assignment 5 - Class Variables
+
+# 1 Class Variable Access Using Class
+
+class Office:
+    name = "Bright IT"
+
+print("1")
+print(Office.name)
 
 
-# =========================================================
-# 1. Define and Access via Class
-# =========================================================
+# 2 Access Using Object
 
-print("1. Define and Access via Class")
+obj = Office()
 
-
-class Company:
-
-    company_name = "Bright IT"
+print("\n2")
+print(obj.name)
 
 
-print("Access using class name:")
-print(Company.company_name)
+# 3 Change Through Object
 
-print("\n" + "=" * 50 + "\n")
+obj1 = Office()
+obj1.name = "Tech World"
 
-
-# =========================================================
-# 2. Access via Object (Instance)
-# =========================================================
-
-print("2. Access via Object (Instance)")
-
-company_object = Company()
-
-print("Access using object:")
-print(company_object.company_name)
-
-print("\n" + "=" * 50 + "\n")
+print("\n3")
+print(obj1.name)
+print(Office.name)
 
 
-# =========================================================
-# 3. Modify Class Variable via Instance
-# =========================================================
+# 4 Change Through Class
 
-print("3. Modify Class Variable via Instance")
+Office.name = "Global IT"
 
-instance_one = Company()
+obj2 = Office()
+obj3 = Office()
 
-# Modifying using instance
-instance_one.company_name = "Tech Solutions"
-
-print("Value using instance:")
-print(instance_one.company_name)
-
-print("Value using class:")
-print(Company.company_name)
-
-print("\nExplanation:")
-print("Modifying through instance creates a new instance variable.")
-
-print("\n" + "=" * 50 + "\n")
+print("\n4")
+print(Office.name)
+print(obj2.name)
+print(obj3.name)
 
 
-# =========================================================
-# 4. Modify Class Variable via Class
-# =========================================================
+# 5 Class Variable and Instance Variable
 
-print("4. Modify Class Variable via Class")
+class Worker:
 
-# Modifying class variable using class name
-Company.company_name = "Global Tech"
+    company = "ABC"
 
-instance_two = Company()
-instance_three = Company()
+    def __init__(self, n):
+        self.emp_name = n
 
-print("Access using class:")
-print(Company.company_name)
+w1 = Worker("Ravi")
+w2 = Worker("Sita")
 
-print("Access using instance two:")
-print(instance_two.company_name)
+print("\n5")
+print(w1.company)
+print(w2.company)
 
-print("Access using instance three:")
-print(instance_three.company_name)
-
-print("\n" + "=" * 50 + "\n")
+print(w1.emp_name)
+print(w2.emp_name)
 
 
-# =========================================================
-# 5. Class Variable vs Instance Variable
-# =========================================================
-
-print("5. Class Variable vs Instance Variable")
-
-
-class Employee:
-
-    # Class variable
-    company = "ABC Corporation"
-
-    def __init__(self, name):
-
-        # Instance variable
-        self.name = name
-
-
-employee_one = Employee("John")
-employee_two = Employee("Emma")
-
-print("Class Variable:")
-print(employee_one.company)
-print(employee_two.company)
-
-print("\nInstance Variables:")
-print(employee_one.name)
-print(employee_two.name)
-
-# Modifying class variable
-Employee.company = "XYZ Corporation"
-
-print("\nAfter modifying class variable:")
-
-print(employee_one.company)
-print(employee_two.company)
-
-# Modifying instance variable
-employee_one.name = "Michael"
-
-print("\nAfter modifying instance variable:")
-
-print(employee_one.name)
-print(employee_two.name)
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 6. Shared Counter Program
-# =========================================================
-
-print("6. Shared Counter Program")
-
+# 6 Counter Program
 
 class Student:
 
-    # Class variable
-    student_count = 0
+    total = 0
 
-    def __init__(self, name):
+    def __init__(self):
+        Student.total += 1
 
-        self.name = name
+s1 = Student()
+s2 = Student()
+s3 = Student()
 
-        # Increment counter whenever object is created
-        Student.student_count += 1
-
-
-student1 = Student("Alice")
-student2 = Student("Bob")
-student3 = Student("Charlie")
-
-print("Total Students Created:", Student.student_count)
-
-print("\n" + "=" * 50 + "\n")
+print("\n6")
+print(Student.total)
 
 
-# =========================================================
-# 7. Configuration Setting Example
-# =========================================================
+# 7 Configuration Example
 
-print("7. Configuration Setting Example")
+class Training:
 
+    course = "Python"
 
-class Course:
+t1 = Training()
+t2 = Training()
 
-    # Class variable acting as global configuration
-    course_name = "Python Basics"
+print("\n7")
+print(t1.course)
+print(t2.course)
 
-    def __init__(self, student_name):
+Training.course = "Java"
 
-        self.student_name = student_name
-
-
-course1 = Course("David")
-course2 = Course("Sophia")
-
-print("Original Course Name:")
-print(course1.course_name)
-print(course2.course_name)
-
-# Modify configuration using class name
-Course.course_name = "Advanced Python"
-
-print("\nUpdated Course Name:")
-print(course1.course_name)
-print(course2.course_name)
-
-print("\n" + "=" * 50 + "\n")
+print(t1.course)
+print(t2.course)

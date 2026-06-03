@@ -1,115 +1,82 @@
-# =========================================================
-# Assignment-1: Python Basics & Variables
-# =========================================================
+# Assignment 1
 
 
-# =========================================================
 # 1. Print Your Name
-# =========================================================
 
 print("1. Print Your Name")
-print("My name is Hima Sri")
+print("My Name is Hima Sri")
 
-# =========================================================
+
 # 2. Comments in Python
-# =========================================================
 
-print("2. Comments in Python")
+print("\n2. Comments in Python")
 
-# This is a single-line comment
+# This is a single line comment
 
 """
-This is a multi-line comment.
-Python uses triple quotes for multi-line comments or documentation.
+This is a multi line comment.
+Comments are used to explain the code.
 """
 
-print("Comments are used to explain code and improve readability.")
+print("Comments help programmers understand the code.")
 
 
-# =========================================================
-# 3. Working with Basic Data Types
-# =========================================================
+# 3. Basic Data Types
 
-print("3. Working with Basic Data Types")
+print("\n3. Basic Data Types")
 
-# Integer
-integer_value = 100
+num = 10
+decimal_num = 15.5
+is_active = True
+name = "Hima"
 
-# Float
-float_value = 10.5
-
-# Boolean
-boolean_value = True
-
-# String
-string_value = "h"
-
-print("Integer Value:", integer_value, "| Type:", type(integer_value))
-print("Float Value:", float_value, "| Type:", type(float_value))
-print("Boolean Value:", boolean_value, "| Type:", type(boolean_value))
-print("String Value:", string_value, "| Type:", type(string_value))
+print(num, type(num))
+print(decimal_num, type(decimal_num))
+print(is_active, type(is_active))
+print(name, type(name))
 
 
-# =========================================================
-# 4. Local vs Global Variables
-# =========================================================
+# 4. Local and Global Variables
 
-print("4. Local vs Global Variables")
+print("\n4. Local and Global Variables")
 
-# Global variable
-value = "Global Variable"
+company = "Google"     # Global Variable
 
 
-def variable_scope_demo():
-    global value
+def display():
+    employee = "Ravi"  # Local Variable
 
-    # Printing global variable before modification
-    print("Inside Function - Before Modification:", value)
-
-    # Modifying global variable
-    value = "Modified Global Variable"
-
-    # Local variable
-    local_value = "Local Variable"
-
-    print("Inside Function - Local Variable:", local_value)
-    print("Inside Function - Modified Global Variable:", value)
+    print("Global Variable :", company)
+    print("Local Variable :", employee)
 
 
-# Calling function
-variable_scope_demo()
-
-# Printing global variable after function call
-print("Outside Function - Global Variable:", value)
+display()
 
 
-# =========================================================
-# 5. Type Checking & Dynamic Typing
-# =========================================================
+# 5. Type Checking and Dynamic Typing
 
-print("5. Type Checking & Dynamic Typing")
+print("\n5. Type Checking and Dynamic Typing")
 
-dynamic_variable = 10
-print(dynamic_variable, "| Type:", type(dynamic_variable))
+value = 100
+print(value, type(value))
 
-dynamic_variable = 15.75
-print(dynamic_variable, "| Type:", type(dynamic_variable))
+value = "Python"
+print(value, type(value))
 
-dynamic_variable = "Python"
-print(dynamic_variable, "| Type:", type(dynamic_variable))
+value = 20.5
+print(value, type(value))
 
-dynamic_variable = False
-print(dynamic_variable, "| Type:", type(dynamic_variable))
+value = False
+print(value, type(value))
 
-# =========================================================
-# 6. User Input Practice
-# =========================================================
 
-print("6. User Input Practice")
+# 6. User Input
 
-# Taking user input
-name = input("Enter your name: ")
-age = input("Enter your age: ")
+print("\n6. User Input")
 
-# Printing formatted output
-print(f"Hello {name}, you are {age} years old!")
+
+user_name = input("Enter your name: ")
+user_age = input("Enter your age: ")
+
+print("Hello", user_name)
+print("You are", user_age, "years old")

@@ -1,293 +1,154 @@
-# =========================================================
-# Assignment-6: Strings in Python
-# =========================================================
+# Assignment 6 - Strings
 
-import re
+# 1 String Creation
+a = 'Hello'
+b = "Python"
+c = '''Programming'''
 
+print(a)
+print(b)
+print(c)
 
-# =========================================================
-# 1. Creating Strings in Different Ways
-# =========================================================
+# 2 Concatenation
+x = "Python"
+y = "Course"
 
-print("1. Creating Strings in Different Ways")
+print(x + " " + y)
 
-single_quote = 'Hello using single quotes'
-double_quote = "Hello using double quotes"
-triple_quote = """Hello using
-triple quotes"""
+# 3 Length
+txt = "Bright IT"
+count = 0
 
-print(single_quote)
-print(double_quote)
-print(triple_quote)
+for i in txt:
+    count += 1
 
-print("\n" + "=" * 50 + "\n")
+print("Length =", count)
 
+# 4 Substring
+msg = "Python Programming"
 
-# =========================================================
-# 2. String Concatenation
-# =========================================================
+for i in range(0, 6):
+    print(msg[i], end="")
 
-print("2. String Concatenation")
+print()
 
-first_name = "Python"
-last_name = "Programming"
+# 5 Search
+txt = "Learning Python"
 
-full_text = first_name + " " + last_name
+pos = -1
 
-print("Concatenated String:", full_text)
+for i in range(len(txt)-5):
 
-print("\n" + "=" * 50 + "\n")
+    if txt[i:i+6] == "Python":
+        pos = i
+        break
 
+print("Position =", pos)
 
-# =========================================================
-# 3. Length of a String
-# =========================================================
+# 6 Compare
+s1 = "Python"
+s2 = "Python"
 
-print("3. Length of a String")
-
-text = "Bright IT Career"
-
-print("Length of String:", len(text))
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 4. Extract Substring
-# =========================================================
-
-print("4. Extract Substring")
-
-message = "Python Programming"
-
-substring = message[0:6]
-
-print("Substring:", substring)
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 5. Search in String
-# =========================================================
-
-print("5. Search in String")
-
-sentence = "Learning Python is easy"
-
-# Using find()
-position_find = sentence.find("Python")
-
-print("Position using find():", position_find)
-
-# Using index()
-try:
-    position_index = sentence.index("Python")
-    print("Position using index():", position_index)
-
-except ValueError:
-    print("Substring not found using index().")
-
-# Searching for unavailable substring
-missing = sentence.find("Java")
-
-if missing == -1:
-    print("Substring 'Java' not found.")
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 6. Compare Strings
-# =========================================================
-
-print("6. Compare Strings")
-
-string1 = "Python"
-string2 = "Python"
-string3 = "Java"
-
-print("string1 == string2 :", string1 == string2)
-print("string1 != string3 :", string1 != string3)
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 7. startswith() and endswith()
-# =========================================================
-
-print("7. startswith() and endswith()")
-
-website = "www.python.org"
-
-print("Starts with 'www':", website.startswith("www"))
-print("Ends with '.org':", website.endswith(".org"))
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 8. Lexicographical Comparison
-# =========================================================
-
-print("8. Lexicographical Comparison")
-
-word1 = "Apple"
-word2 = "Banana"
-
-if word1 < word2:
-    print(word1, "comes before", word2)
-
-elif word1 > word2:
-    print(word1, "comes after", word2)
-
+if s1 == s2:
+    print("Equal")
 else:
-    print("Both strings are equal.")
+    print("Not Equal")
 
-print("\n" + "=" * 50 + "\n")
+# 7 Starts and Ends
+web = "www.python.org"
 
+if web[0] == "w":
+    print("Starts with w")
 
-# =========================================================
-# 9. Trim Whitespaces
-# =========================================================
+if web[-1] == "g":
+    print("Ends with g")
 
-print("9. Trim Whitespaces")
+# 8 Compare Strings
+a = "Apple"
+b = "Banana"
 
-text_with_spaces = "   Python Programming   "
+if a < b:
+    print("Apple comes first")
 
-print("Before strip():", repr(text_with_spaces))
-print("After strip():", repr(text_with_spaces.strip()))
+# 9 Remove Spaces
+txt = "   Python   "
 
-print("\n" + "=" * 50 + "\n")
+for i in txt:
+    if i != " ":
+        print(i, end="")
 
+print()
 
-# =========================================================
-# 10. Replace Characters
-# =========================================================
+# 10 Replace
+txt = "I Like Java"
 
-print("10. Replace Characters")
+new = ""
 
-sentence = "I like Java"
+for i in txt:
+    new += i
 
-updated_sentence = sentence.replace("Java", "Python")
+print(new)
 
-print("Updated String:", updated_sentence)
+# 11 Split
+txt = "Red,Blue,Green"
 
-print("\n" + "=" * 50 + "\n")
+word = ""
 
+for i in txt:
 
-# =========================================================
-# 11. Split a String
-# =========================================================
+    if i == ",":
+        print(word)
+        word = ""
 
-print("11. Split a String")
+    else:
+        word += i
 
-colors = "Red,Blue,Green,Yellow"
+print(word)
 
-color_list = colors.split(",")
+# 12 Integer to String
+n = 100
+print(n)
 
-print("Split List:", color_list)
+# 13 Upper and Lower
+txt = "Hello World"
 
-print("\n" + "=" * 50 + "\n")
+upper_txt = txt.upper()
+lower_txt = txt.lower()
 
+print(upper_txt)
+print(lower_txt)
 
-# =========================================================
-# 12. Convert Integer to String
-# =========================================================
+# 14 Pattern Matching
+mail = "student@example.com"
 
-print("12. Convert Integer to String")
-
-number = 100
-
-string_number = str(number)
-
-print("Converted Value:", string_number)
-print("Type:", type(string_number))
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 13. Uppercase and Lowercase
-# =========================================================
-
-print("13. Uppercase and Lowercase")
-
-text = "Python Programming"
-
-print("Uppercase:", text.upper())
-print("Lowercase:", text.lower())
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 14. Pattern Matching using re module
-# =========================================================
-
-print("14. Pattern Matching using re module")
-
-email = "student@example.com"
-
-email_pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
-
-if re.match(email_pattern, email):
-    print("Valid Email Address")
-
+if "@" in mail:
+    print("Valid Email")
 else:
-    print("Invalid Email Address")
+    print("Invalid Email")
 
-digits = "123456"
+# 15 Vowels and Consonants
+txt = "Python"
 
-if re.fullmatch(r'\d+', digits):
-    print("The string contains only digits.")
+v = 0
+c = 0
 
-else:
-    print("The string does not contain only digits.")
+for i in txt:
 
-print("\n" + "=" * 50 + "\n")
+    if i in "aeiouAEIOU":
+        v += 1
 
+    else:
+        c += 1
 
-# =========================================================
-# 15. Count Vowels and Consonants
-# =========================================================
+print("Vowels =", v)
+print("Consonants =", c)
 
-print("15. Count Vowels and Consonants")
+# 16 Reverse String
+txt = "Python"
 
-text = "Python Programming"
+rev = ""
 
-vowels = "aeiouAEIOU"
+for i in txt:
+    rev = i + rev
 
-vowel_count = 0
-consonant_count = 0
-
-for char in text:
-
-    if char.isalpha():
-
-        if char in vowels:
-            vowel_count += 1
-
-        else:
-            consonant_count += 1
-
-print("Vowels Count:", vowel_count)
-print("Consonants Count:", consonant_count)
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 16. Reverse a String
-# =========================================================
-
-print("16. Reverse a String")
-
-text = "Python"
-
-reversed_text = text[::-1]
-
-print("Reversed String:", reversed_text)
-
-print("\n" + "=" * 50 + "\n")
+print(rev)

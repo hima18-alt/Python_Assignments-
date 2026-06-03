@@ -1,224 +1,124 @@
-# =========================================================
-# Assignment-7: Inheritance & Polymorphism in Python
-# =========================================================
-
-
-# =========================================================
-# 1. Create Class Hierarchy
-# 2. Define Methods
-# 7. Method Call Order
-# =========================================================
-
+# Class A
 class A:
-
     def __init__(self):
+        self.v = "A value"
+        print("A constructor")
 
-        self.value = "Value from Class A"
+    def m1(self):
+        print("A method 1")
 
-        print("Constructor of Class A called")
+    def m2(self):
+        print("A method 2")
 
-    # Specific Method 1
-    def method_a1(self):
-        print("Specific Method A1")
-
-    # Specific Method 2
-    def method_a2(self):
-        print("Specific Method A2")
-
-    # Common Method
-    def common_method(self):
-        print("Common Method from Class A")
+    def show(self):
+        print("A show")
 
 
+# Class B
 class B(A):
-
     def __init__(self):
+        A.__init__(self)
+        self.v = "B value"
+        print("B constructor")
 
-        super().__init__()
+    def m3(self):
+        print("B method 1")
 
-        self.value = "Value from Class B"
+    def m4(self):
+        print("B method 2")
 
-        print("Constructor of Class B called")
-
-    # Specific Method 1
-    def method_b1(self):
-        print("Specific Method B1")
-
-    # Specific Method 2
-    def method_b2(self):
-        print("Specific Method B2")
-
-    # Overridden Method
-    def common_method(self):
-
-        print("Common Method from Class B")
-
-        # Calling parent method
-        super().common_method()
+    def show(self):
+        print("B show")
+        A.show(self)
 
 
+# Class C
 class C(B):
-
     def __init__(self):
+        B.__init__(self)
+        self.v = "C value"
+        print("C constructor")
 
-        super().__init__()
+    def m5(self):
+        print("C method 1")
 
-        self.value = "Value from Class C"
+    def m6(self):
+        print("C method 2")
 
-        print("Constructor of Class C called")
-
-    # Specific Method 1
-    def method_c1(self):
-        print("Specific Method C1")
-
-    # Specific Method 2
-    def method_c2(self):
-        print("Specific Method C2")
-
-    # Overridden Method
-    def common_method(self):
-
-        print("Common Method from Class C")
-
-        # Calling parent method
-        super().common_method()
+    def show(self):
+        print("C show")
+        B.show(self)
 
 
-print("\n" + "=" * 50)
-print("3. Object Creation and Method Calls")
-print("=" * 50 + "\n")
+print("\n===== OBJECT CREATION =====\n")
+
+# A object
+a = A()
+a.m1()
+a.m2()
+a.show()
+
+print("\n-----\n")
+
+# B object
+b = B()
+b.m1()
+b.m2()
+b.m3()
+b.m4()
+b.show()
+
+print("\n-----\n")
+
+# C object
+c = C()
+c.m1()
+c.m2()
+c.m3()
+c.m4()
+c.m5()
+c.m6()
+c.show()
+
+print("\n===== POLYMORPHISM =====\n")
+
+x = B()
+x.show()
+
+x = C()
+x.show()
+
+print("\n===== VARIABLES =====\n")
+
+print(a.v)
+print(b.v)
+print(c.v)
+
+print("\n===== REFERENCE =====\n")
+
+ref = C()
+print(ref.v)
 
 
-# =========================================================
-# Object of Class A
-# =========================================================
+print("\n===== REAL WORLD =====\n")
 
-print("Creating Object of Class A")
-
-object_a = A()
-
-object_a.method_a1()
-object_a.method_a2()
-object_a.common_method()
-
-print("\n" + "-" * 50 + "\n")
-
-
-# =========================================================
-# Object of Class B
-# =========================================================
-
-print("Creating Object of Class B")
-
-object_b = B()
-
-object_b.method_a1()
-object_b.method_a2()
-
-object_b.method_b1()
-object_b.method_b2()
-
-object_b.common_method()
-
-print("\n" + "-" * 50 + "\n")
-
-
-# =========================================================
-# Object of Class C
-# =========================================================
-
-print("Creating Object of Class C")
-
-object_c = C()
-
-object_c.method_a1()
-object_c.method_a2()
-
-object_c.method_b1()
-object_c.method_b2()
-
-object_c.method_c1()
-object_c.method_c2()
-
-object_c.common_method()
-
-print("\n" + "=" * 50)
-print("4. Runtime Polymorphism")
-print("=" * 50 + "\n")
-
-
-# =========================================================
-# 4. Superclass Reference Behavior
-# =========================================================
-
-reference_a = B()
-
-print("\nCalling common_method() using reference_a:")
-reference_a.common_method()
-
-print("\n" + "-" * 50 + "\n")
-
-reference_a = C()
-
-print("Calling common_method() using reference_a:")
-reference_a.common_method()
-
-print("\n" + "=" * 50)
-print("6. Instance Variables Behavior")
-print("=" * 50 + "\n")
-
-
-# =========================================================
-# Accessing instance variables
-# =========================================================
-
-print("Object A value:", object_a.value)
-print("Object B value:", object_b.value)
-print("Object C value:", object_c.value)
-
-print("\nSuperclass Reference Example:")
-
-reference_variable = C()
-
-print(reference_variable.value)
-
-print("\n" + "=" * 50)
-print("8. Real-World Example")
-print("=" * 50 + "\n")
-
-
-# =========================================================
-# Real-World Example
-# Vehicle -> Car -> ElectricCar
-# =========================================================
 
 class Vehicle:
-
-    def start_engine(self):
-        print("Vehicle engine started")
+    def start(self):
+        print("Vehicle start")
 
 
 class Car(Vehicle):
-
-    def start_engine(self):
-
-        print("Car engine started")
-
-        super().start_engine()
+    def start(self):
+        print("Car start")
+        Vehicle.start(self)
 
 
 class ElectricCar(Car):
-
-    def start_engine(self):
-
-        print("Electric Car started silently")
-
-        super().start_engine()
+    def start(self):
+        print("Electric car silent start")
+        Car.start(self)
 
 
-# Creating object
-electric_car = ElectricCar()
-
-electric_car.start_engine()
-
-print("\n" + "=" * 50 + "\n")
+ev = ElectricCar()
+ev.start()

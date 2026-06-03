@@ -1,252 +1,183 @@
-# =========================================================
-# Assignment-3: Loops & Control Flow in Python
-# =========================================================
+# Assignment - 3 : Loops & Control Flow
 
-
-# =========================================================
-# 1. Print a Message Multiple Times
-# =========================================================
-
-print("1. Print a Message Multiple Times")
+# 1
+print("1")
 
 for i in range(10):
     print("Bright IT Career")
 
-print("\n" + "=" * 50 + "\n")
+
+# 2
+print("\n2")
+
+i = 1
+
+while i <= 20:
+    print(i)
+    i = i + 1
 
 
-# =========================================================
-# 2. Print Numbers Using While Loop
-# =========================================================
+# 3
+print("\n3")
 
-print("2. Print Numbers Using While Loop")
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
 
-number = 1
-
-while number <= 20:
-    print(number)
-    number += 1
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 3. Equal and Not Equal Check
-# =========================================================
-
-print("3. Equal and Not Equal Check")
-
-num1 = int(input("Enter first number: "))
-num2 = int(input("Enter second number: "))
-
-if num1 == num2:
-    print("The numbers are equal.")
+if a == b:
+    print("Equal")
 else:
-    print("The numbers are not equal.")
-
-print("Using != operator:", num1 != num2)
-
-print("\n" + "=" * 50 + "\n")
+    print("Not Equal")
 
 
-# =========================================================
-# 4. Odd and Even Numbers
-# =========================================================
+# 4
+print("\n4")
 
-print("4. Odd and Even Numbers from 1 to 50")
+for i in range(1, 51):
 
-for num in range(1, 51):
-
-    if num % 2 == 0:
-        print(num, "- Even")
+    if i % 2 == 0:
+        print(i, "Even")
     else:
-        print(num, "- Odd")
-
-print("\n" + "=" * 50 + "\n")
+        print(i, "Odd")
 
 
-# =========================================================
-# 5. Largest Among Three Numbers
-# =========================================================
-
-print("5. Largest Among Three Numbers")
+# 5
+print("\n5")
 
 a = int(input("Enter first number: "))
 b = int(input("Enter second number: "))
 c = int(input("Enter third number: "))
 
-if a >= b and a >= c:
-    largest = a
+if a > b and a > c:
+    print("Largest =", a)
 
-elif b >= a and b >= c:
-    largest = b
+elif b > c:
+    print("Largest =", b)
 
 else:
-    largest = c
-
-print("Largest Number:", largest)
-
-print("\n" + "=" * 50 + "\n")
+    print("Largest =", c)
 
 
-# =========================================================
-# 6. Even Numbers in a Range
-# =========================================================
+# 6
+print("\n6")
 
-print("6. Even Numbers Between 10 and 20")
+i = 10
 
-num = 10
+while i <= 20:
 
-while num <= 20:
+    if i % 2 == 0:
+        print(i)
 
-    if num % 2 == 0:
-        print(num)
-
-    num += 1
-
-print("\n" + "=" * 50 + "\n")
+    i = i + 1
 
 
-# =========================================================
-# 7. Armstrong Number
-# =========================================================
+# 7 Armstrong Number
+print("\n7")
 
-print("7. Armstrong Number Check")
+n = int(input("Enter number: "))
 
-number = int(input("Enter a number: "))
+t = n
+count = 0
 
-temp = number
-digits = len(str(number))
-sum_of_powers = 0
+while t > 0:
+    count = count + 1
+    t = t // 10
+
+t = n
+total = 0
+
+while t > 0:
+    d = t % 10
+    total = total + (d ** count)
+    t = t // 10
+
+if total == n:
+    print("Armstrong Number")
+else:
+    print("Not Armstrong Number")
+
+
+# 8 Prime Number
+print("\n8")
+
+n = int(input("Enter number: "))
+
+flag = 0
+
+for i in range(2, n):
+
+    if n % i == 0:
+        flag = 1
+        break
+
+if n > 1 and flag == 0:
+    print("Prime Number")
+else:
+    print("Not Prime Number")
+
+
+# 9 Palindrome
+print("\n9")
+
+n = int(input("Enter number: "))
+
+temp = n
+rev = 0
 
 while temp > 0:
-    digit = temp % 10
-    sum_of_powers += digit ** digits
-    temp //= 10
+    d = temp % 10
+    rev = rev * 10 + d
+    temp = temp // 10
 
-if number == sum_of_powers:
-    print(number, "is an Armstrong number.")
+if rev == n:
+    print("Palindrome")
 else:
-    print(number, "is not an Armstrong number.")
-
-print("\n" + "=" * 50 + "\n")
+    print("Not Palindrome")
 
 
-# =========================================================
-# 8. Prime Number Check
-# =========================================================
+# 10 Even or Odd
+print("\n10")
 
-print("8. Prime Number Check")
+n = int(input("Enter number: "))
 
-number = int(input("Enter a number: "))
-
-if number > 1:
-
-    is_prime = True
-
-    for i in range(2, number):
-
-        if number % i == 0:
-            is_prime = False
-            break
-
-    if is_prime:
-        print(number, "is a Prime Number.")
-    else:
-        print(number, "is not a Prime Number.")
-
+if n % 2 == 0:
+    print("Even")
 else:
-    print(number, "is not a Prime Number.")
-
-print("\n" + "=" * 50 + "\n")
+    print("Odd")
 
 
-# =========================================================
-# 9. Palindrome Check
-# =========================================================
+# 11 Gender
+print("\n11")
 
-print("9. Palindrome Check")
+g = input("Enter M or F: ")
 
-number = input("Enter a number: ")
-
-if number == number[::-1]:
-    print(number, "is a Palindrome.")
-else:
-    print(number, "is not a Palindrome.")
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 10. Even or Odd (Using Conditions)
-# =========================================================
-
-print("10. Even or Odd Check")
-
-number = int(input("Enter a number: "))
-
-if number % 2 == 0:
-    print(number, "is Even.")
-else:
-    print(number, "is Odd.")
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 11. Gender Identification
-# =========================================================
-
-print("11. Gender Identification")
-
-gender = input("Enter gender (M/F): ").upper()
-
-if gender == "M":
+if g == "M" or g == "m":
     print("Male")
 
-elif gender == "F":
+elif g == "F" or g == "f":
     print("Female")
 
 else:
     print("Invalid Input")
 
-print("\n" + "=" * 50 + "\n")
 
+# 12 Multiplication Table
+print("\n12")
 
-# =========================================================
-# 12. Multiplication Table Generator
-# =========================================================
-
-print("12. Multiplication Table Generator")
-
-number = int(input("Enter a number: "))
+n = int(input("Enter number: "))
 
 for i in range(1, 11):
-    print(f"{number} x {i} = {number * i}")
-
-print("\n" + "=" * 50 + "\n")
+    print(n, "x", i, "=", n * i)
 
 
-# =========================================================
-# 13. Count Digits in a Number
-# =========================================================
+# 13 Count Digits
+print("\n13")
 
-print("13. Count Digits in a Number")
-
-number = int(input("Enter a number: "))
+n = int(input("Enter number: "))
 
 count = 0
 
-temp = abs(number)
+while n > 0:
+    count = count + 1
+    n = n // 10
 
-if temp == 0:
-    count = 1
-
-else:
-    while temp > 0:
-        temp //= 10
-        count += 1
-
-print("Number of Digits:", count)
-
-print("\n" + "=" * 50 + "\n")
+print("Digits =", count)

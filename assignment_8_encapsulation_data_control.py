@@ -1,287 +1,178 @@
-# =========================================================
-# Assignment-8: Encapsulation & Data Control in Python
-# =========================================================
+# 1. Simple Class
+print("1 Simple Class")
+
+class Stu:
+    def set(self, n, a):
+        self.n = n
+        self.a = a
+
+    def show(self):
+        print(self.n)
+        print(self.a)
+
+s = Stu()
+s.set("John", 21)
+s.show()
+
+print("\n-----\n")
 
 
-# =========================================================
-# 1. Create a Simple Class
-# =========================================================
+# 2. Validation
+print("2 Validation")
 
-print("1. Create a Simple Class")
+class Stu2:
+    def set(self, n, a):
+        self.n = n
 
-
-class Student:
-
-    def set_values(self, name, age):
-
-        self.name = name
-        self.age = age
-
-    def get_values(self):
-
-        print("Name:", self.name)
-        print("Age:", self.age)
-
-
-student1 = Student()
-
-student1.set_values("John", 21)
-
-student1.get_values()
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 2. Validation Using Methods
-# =========================================================
-
-print("2. Validation Using Methods")
-
-
-class ValidStudent:
-
-    def set_values(self, name, age):
-
-        self.name = name
-
-        if age > 0:
-            self.age = age
+        if a > 0:
+            self.a = a
         else:
-            print("Invalid age. Age should be greater than 0.")
-            self.age = None
+            print("Wrong age")
+            self.a = 0
 
-    def get_values(self):
+    def show(self):
+        print(self.n)
+        print(self.a)
 
-        print("Name:", self.name)
-        print("Age:", self.age)
+s2 = Stu2()
+s2.set("Emma", -5)
+s2.show()
 
-
-student2 = ValidStudent()
-
-student2.set_values("Emma", -5)
-
-student2.get_values()
-
-print("\n" + "=" * 50 + "\n")
+print("\n-----\n")
 
 
-# =========================================================
-# 3. Property Decorator
-# =========================================================
+# 3. Getter Setter (manual style)
+print("3 Getter Setter")
 
-print("3. Property Decorator")
+class Stu3:
+    def __init__(self, n, a):
+        self.n = n
+        self._a = 0
+        self.set_age(a)
 
-
-class PropertyStudent:
-
-    def __init__(self, name, age):
-
-        self.name = name
-        self._age = None
-
-        self.age = age
-
-    @property
-    def age(self):
-        return self._age
-
-    @age.setter
-    def age(self, value):
-
-        if value > 0:
-            self._age = value
-
+    def set_age(self, a):
+        if a > 0:
+            self._a = a
         else:
-            print("Invalid age. Age should be greater than 0.")
+            print("Wrong age")
+
+    def get_age(self):
+        return self._a
+
+st = Stu3("Sophia", 22)
+print(st.get_age())
+
+st.set_age(-10)
+print(st.get_age())
+
+print("\n-----\n")
 
 
-student3 = PropertyStudent("Sophia", 22)
+# 4. Read Only
+print("4 Read Only")
 
-print("Student Age:", student3.age)
+class Emp:
+    def __init__(self, i):
+        self._id = i
 
-student3.age = -10
-
-print("Updated Age:", student3.age)
-
-print("\n" + "=" * 50 + "\n")
-
-
-# =========================================================
-# 4. Read-Only Property
-# =========================================================
-
-print("4. Read-Only Property")
-
-
-class Employee:
-
-    def __init__(self, employee_id):
-
-        self._id = employee_id
-
-    @property
-    def employee_id(self):
+    def get_id(self):
         return self._id
 
+e = Emp(101)
+print(e.get_id())
 
-employee = Employee(101)
-
-print("Employee ID:", employee.employee_id)
-
-# employee.employee_id = 200
-# This will raise an error because no setter is defined.
-
-print("\n" + "=" * 50 + "\n")
+print("\n-----\n")
 
 
-# =========================================================
-# 5. Bank Account System
-# =========================================================
+# 5. Bank System
+print("5 Bank")
 
-print("5. Bank Account System")
+class Bank:
+    def __init__(self, n, b):
+        self.n = n
+        self.b = b
 
-
-class BankAccount:
-
-    def __init__(self, account_holder, balance=0):
-
-        self.account_holder = account_holder
-        self.balance = balance
-
-    def deposit(self, amount):
-
-        if amount > 0:
-
-            self.balance += amount
-
-            print("Deposited:", amount)
-
+    def dep(self, amt):
+        if amt > 0:
+            self.b += amt
+            print("Dep", amt)
         else:
-            print("Invalid deposit amount.")
+            print("Wrong")
 
-    def withdraw(self, amount):
-
-        if amount > self.balance:
-            print("Insufficient balance.")
-
-        elif amount <= 0:
-            print("Invalid withdrawal amount.")
-
+    def wit(self, amt):
+        if amt <= 0:
+            print("Wrong")
+        elif amt > self.b:
+            print("No balance")
         else:
+            self.b -= amt
+            print("Wit", amt)
 
-            self.balance -= amount
+    def bal(self):
+        print("Bal", self.b)
 
-            print("Withdrawn:", amount)
+b = Bank("Mike", 1000)
+b.dep(500)
+b.wit(300)
+b.wit(2000)
+b.bal()
 
-    def display_balance(self):
-
-        print("Current Balance:", self.balance)
-
-
-account = BankAccount("Michael", 1000)
-
-account.deposit(500)
-
-account.withdraw(300)
-
-account.withdraw(2000)
-
-account.display_balance()
-
-print("\n" + "=" * 50 + "\n")
+print("\n-----\n")
 
 
-# =========================================================
-# 6. Internal Variables
-# =========================================================
+# 6. Internal vars
+print("6 Internal")
 
-print("6. Internal Variables")
-
-
-class InternalExample:
-
+class Test:
     def __init__(self):
+        self.pub = "Public"
+        self._int = "Internal"
 
-        self.public_variable = "Public Variable"
+t = Test()
+print(t.pub)
+print(t._int)
 
-        self._internal_variable = "Internal Variable"
-
-
-example = InternalExample()
-
-print("Public Variable:", example.public_variable)
-
-# Internal variable can still be accessed
-print("Internal Variable:", example._internal_variable)
-
-print("\nNote:")
-print("Variables with '_' are meant for internal use only.")
-
-print("\n" + "=" * 50 + "\n")
+print("\n-----\n")
 
 
-# =========================================================
-# 7. Computed Property
-# =========================================================
+# 7. Computed value
+print("7 Area")
 
-print("7. Computed Property")
+class Rect:
+    def __init__(self, l, w):
+        self.l = l
+        self.w = w
 
-
-class Rectangle:
-
-    def __init__(self, length, width):
-
-        self.length = length
-        self.width = width
-
-    @property
     def area(self):
+        return self.l * self.w
 
-        return self.length * self.width
+r = Rect(10, 5)
+print(r.area())
 
-
-rectangle = Rectangle(10, 5)
-
-print("Length:", rectangle.length)
-print("Width:", rectangle.width)
-print("Area:", rectangle.area)
-
-print("\n" + "=" * 50 + "\n")
+print("\n-----\n")
 
 
-# =========================================================
-# 8. Password Validation System
-# =========================================================
+# 8. Password check (manual)
+print("8 Password")
 
-print("8. Password Validation System")
+class Pass:
+    def __init__(self, p):
+        self.p = p
 
+    def check(self):
+        digit = 0
 
-class PasswordValidator:
+        for i in self.p:
+            if i >= '0' and i <= '9':
+                digit = 1
 
-    def __init__(self, password):
-
-        self.password = password
-
-    def validate_password(self):
-
-        has_number = any(char.isdigit() for char in self.password)
-
-        if len(self.password) >= 8 and has_number:
-            print("Valid Password")
-
+        if len(self.p) >= 8 and digit == 1:
+            print("Valid")
         else:
-            print("Invalid Password")
-            print("Password must be at least 8 characters long")
-            print("and contain at least one number.")
+            print("Invalid")
 
+p1 = Pass("Python123")
+p1.check()
 
-password1 = PasswordValidator("Python123")
-
-password1.validate_password()
-
-password2 = PasswordValidator("hello")
-
-password2.validate_password()
-
-print("\n" + "=" * 50 + "\n")
+p2 = Pass("hello")
+p2.check()

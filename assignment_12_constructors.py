@@ -2,230 +2,160 @@
 # Assignment-12: Constructors in Python
 # =========================================================
 
+from abc import ABC
+
 
 # =========================================================
 # 1. Default and Parameterized Constructors
 # =========================================================
 
-print("1. Default and Parameterized Constructors")
-
-
 class Student:
 
-    def __init__(self, name="Unknown", age=0):
-
-        self.name = name
-        self.age = age
+    def __init__(self, student_name="Unknown", student_age=0):
+        self.student_name = student_name
+        self.student_age = student_age
 
     def display(self):
+        print(f"Name: {self.student_name}, Age: {self.student_age}")
 
-        print(f"Name: {self.name}, Age: {self.age}")
 
+s1 = Student()
+s2 = Student("Ravi")
+s3 = Student("Kiran", 21)
 
-# Default Constructor
-student1 = Student()
-
-# One-Argument Constructor
-student2 = Student("John")
-
-# Two-Argument Constructor
-student3 = Student("Emma", 22)
-
-student1.display()
-student2.display()
-student3.display()
-
-print("\n" + "=" * 50 + "\n")
+s1.display()
+s2.display()
+s3.display()
 
 
 # =========================================================
-# 2. Calling Parent Constructor
+# 2. Parent Constructor Calling (Inheritance)
 # =========================================================
 
-print("2. Calling Parent Constructor")
+class Person:
 
-
-class Parent:
-
-    def __init__(self, parent_name):
-
-        self.parent_name = parent_name
-
+    def __init__(self, father_name):
+        self.father_name = father_name
         print("Parent Constructor Called")
 
 
-class Child(Parent):
+class Child(Person):
 
-    def __init__(self, parent_name, child_name):
+    def __init__(self, father_name, child_name):
 
-        # Calling Parent Constructor
-        super().__init__(parent_name)
+        super().__init__(father_name)
 
         self.child_name = child_name
-
         print("Child Constructor Called")
 
-    def display(self):
-
-        print("Parent Name:", self.parent_name)
+    def show(self):
+        print("Father Name:", self.father_name)
         print("Child Name:", self.child_name)
 
 
-child_object = Child("Michael", "David")
-
-child_object.display()
-
-print("\n" + "=" * 50 + "\n")
+c1 = Child("Ramesh", "Arjun")
+c1.show()
 
 
 # =========================================================
-# 3. Simulating Access Levels
+# 3. Access Levels Simulation
 # =========================================================
 
-print("3. Simulating Access Levels")
-
-
-class AccessExample:
+class AccessDemo:
 
     def __init__(self):
 
-        # Public Attribute
-        self.public_value = "Public"
+        self.public_data = "Public Data"
+        self._protected_data = "Protected Data"
+        self.__private_data = "Private Data"
 
-        # Protected Attribute
-        self._protected_value = "Protected"
-
-        # Private Attribute
-        self.__private_value = "Private"
-
-    def display_private(self):
-
-        print("Private Value:", self.__private_value)
+    def show_private(self):
+        print("Private Data:", self.__private_data)
 
 
-access_object = AccessExample()
+obj = AccessDemo()
 
-print("Public:", access_object.public_value)
+print("Public:", obj.public_data)
+print("Protected:", obj._protected_data)
 
-print("Protected:", access_object._protected_value)
+obj.show_private()
 
-# Accessing private variable using method
-access_object.display_private()
-
-print("\nAccessing Private Variable using name mangling:")
-print(access_object._AccessExample__private_value)
-
-print("\n" + "=" * 50 + "\n")
+print("Private (mangling):", obj._AccessDemo__private_data)
 
 
 # =========================================================
 # 4. Constructor Attributes Concept
 # =========================================================
 
-print("4. Constructor Attributes Concept")
-
-
 class Product:
 
-    def __init__(self, product_name, price, quantity):
+    def __init__(self, item_name, item_price, item_qty):
+        self.item_name = item_name
+        self.item_price = item_price
+        self.item_qty = item_qty
 
-        self.product_name = product_name
-        self.price = price
-        self.quantity = quantity
 
+p = Product("Mobile", 20000, 3)
 
-product = Product("Laptop", 50000, 5)
-
-print("Product Name:", product.product_name)
-print("Price:", product.price)
-print("Quantity:", product.quantity)
-
-print("\nAll Attributes:")
-print(product.__dict__)
-
-print("\n" + "=" * 50 + "\n")
+print(p.item_name, p.item_price, p.item_qty)
+print(p.__dict__)
 
 
 # =========================================================
-# 5. Using __str__() for Better Output
+# 5. __str__ Method
 # =========================================================
-
-print("5. Using __str__() for Better Output")
-
 
 class Book:
 
-    def __init__(self, title, author):
-
-        self.title = title
-        self.author = author
+    def __init__(self, book_title, book_author):
+        self.book_title = book_title
+        self.book_author = book_author
 
     def __str__(self):
+        return f"{self.book_title} by {self.book_author}"
 
-        return f"Book Title: {self.title}, Author: {self.author}"
 
-
-book = Book("Python Basics", "Robert")
-
-print(book)
-
-print("\n" + "=" * 50 + "\n")
+b = Book("Python Guide", "Guido")
+print(b)
 
 
 # =========================================================
-# 6. Constructor with *args
+# 6. *args Constructor
 # =========================================================
 
-print("6. Constructor with *args")
+class NumberBox:
+
+    def __init__(self, *values):
+        self.values = values
+
+    def show(self):
+        print("Values:", self.values)
 
 
-class Numbers:
-
-    def __init__(self, *args):
-
-        self.values = args
-
-    def display(self):
-
-        print("Stored Values:", self.values)
-
-
-numbers = Numbers(10, 20, 30, 40, 50)
-
-numbers.display()
-
-print("\n" + "=" * 50 + "\n")
+n = NumberBox(5, 10, 15, 20)
+n.show()
 
 
 # =========================================================
-# 7. Real-World Example
+# 7. Real World Example
 # =========================================================
-
-print("7. Real-World Example")
-
 
 class Employee:
 
-    def __init__(self, name, employee_id, salary):
+    def __init__(self, emp_name, emp_id, emp_salary):
+        self.emp_name = emp_name
+        self.emp_id = emp_id
+        self.emp_salary = emp_salary
 
-        self.name = name
-        self.employee_id = employee_id
-        self.salary = salary
-
-    def display(self):
-
-        print(f"Name: {self.name}")
-        print(f"Employee ID: {self.employee_id}")
-        print(f"Salary: {self.salary}")
-        print("-" * 30)
+    def show(self):
+        print(self.emp_name, self.emp_id, self.emp_salary)
+        print("-" * 20)
 
 
-employee1 = Employee("Alice", 101, 50000)
-employee2 = Employee("Bob", 102, 60000)
-employee3 = Employee("Sophia", 103, 70000)
+e1 = Employee("Sita", 201, 50000)
+e2 = Employee("Geeta", 202, 60000)
+e3 = Employee("Meena", 203, 70000)
 
-employee1.display()
-employee2.display()
-employee3.display()
-
-print("\n" + "=" * 50 + "\n")
+e1.show()
+e2.show()
+e3.show()
